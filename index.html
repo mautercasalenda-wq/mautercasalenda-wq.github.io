@@ -241,6 +241,53 @@
     padding:8px 2px; min-height:40px; display:inline-flex; align-items:center; gap:6px;
   }
 
+  /* notes / blog posts — copy one .post block to add the next article */
+  .notes-list{display:grid; gap:20px}
+  .post{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:clamp(24px,4vw,38px);
+  }
+  .post-meta{
+    display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px;
+    font-family:"JetBrains Mono",monospace; font-size:12.5px; font-weight:700;
+    letter-spacing:.06em; color:var(--accent); margin-bottom:14px;
+  }
+  .post-meta .sep{color:var(--line)}
+  .post-meta .author{color:var(--muted)}
+  .post h3{
+    font-family:"Noto Serif SC",serif; font-weight:900; line-height:1.35;
+    font-size:clamp(24px,3.4vw,32px); margin:0 0 12px; max-width:22em;
+  }
+  .post-excerpt{margin:0; color:var(--muted); font-size:16px; max-width:44em}
+  .post-tags{display:flex; flex-wrap:wrap; gap:7px; margin-top:18px}
+  .post-tags span{font-size:12.5px; font-family:"JetBrains Mono",monospace; padding:4px 10px; border-radius:7px; background:var(--surface2); border:1px solid var(--line); color:var(--muted)}
+  .post-toggle{
+    margin-top:22px; display:inline-flex; align-items:center; gap:8px;
+    background:var(--ink); color:var(--bg); border:1px solid var(--ink);
+    font-weight:700; font-size:15px; padding:11px 22px; border-radius:999px; min-height:46px;
+    transition:background .15s ease, color .15s ease;
+  }
+  .post-toggle:hover{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+  .post-body{display:none; margin-top:28px; padding-top:8px; border-top:1px dashed var(--line); max-width:46em}
+  .post-body.open{display:block}
+  .post-body h4{font-size:19px; margin:28px 0 10px; line-height:1.4}
+  .post-body h4:first-child{margin-top:16px}
+  .post-body p{margin:0 0 16px; font-size:16.5px}
+  .post-body p strong{color:var(--accent)}
+  .post-body ul{margin:0 0 16px; padding-left:22px; font-size:16px}
+  .post-body li{margin:7px 0}
+  .post-body code{
+    font-family:"JetBrains Mono",monospace; font-size:.88em; padding:2px 7px; border-radius:6px;
+    background:var(--surface2); border:1px solid var(--line); color:var(--accent); white-space:nowrap;
+  }
+  .post-callout{
+    background:color-mix(in srgb,var(--accent) 8%, transparent);
+    border:1px solid color-mix(in srgb,var(--accent) 32%, transparent);
+    border-radius:14px; padding:18px 22px; margin:24px 0;
+  }
+  .post-callout p{margin:0; font-size:15.5px}
+  .post-sign{color:var(--muted); font-size:14.5px; margin-top:26px}
+
   /* contact */
   .contact-box{
     background:var(--ink); color:var(--bg); border-radius:24px; padding:clamp(30px,5vw,52px);
@@ -284,7 +331,7 @@
     .brand small{display:none}
     .nav-in{flex-wrap:wrap; gap:2px 10px; padding-top:8px; padding-bottom:8px}
     nav.links{order:3; width:100%; margin-left:0; overflow:visible; justify-content:space-between}
-    nav.links a{padding:8px 7px; font-size:14px}
+    nav.links a{padding:8px 5px; font-size:13.5px}
     .term-body{min-height:0; font-size:12.8px}
   }
   @media (prefers-reduced-motion: reduce){
@@ -309,6 +356,7 @@
       <a href="#projects">项目</a>
       <a href="#resume">简历</a>
       <a href="#learning">学习</a>
+      <a href="#notes">笔记</a>
       <a href="#contact">联系</a>
     </nav>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="切换深色 / 浅色">◐</button>
@@ -559,12 +607,59 @@
     </div>
   </section>
 
+  <!-- ===== 学习笔记 ===== -->
+  <section id="notes">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="no">06 / NOTES</span><h2>学习笔记</h2></div>
+      <p class="sec-sub reveal">学一课，记一篇。写到哪一步算哪一步，不装专家，也不把没学完的写成已掌握。</p>
+
+      <div class="notes-list">
+        <article class="post reveal" id="note-kali-01">
+          <div class="post-meta">
+            <span>NOTE 01</span><span class="sep">/</span>
+            <time datetime="2026-12-24">2026-12-24</time><span class="sep">/</span>
+            <span class="author">Alex Zeng</span>
+          </div>
+          <h3>从零开始学 Kali Linux：我的网络安全学习记录</h3>
+          <p class="post-excerpt">计算机专业出身，毕业后却进了外贸行业。现在把 Kali 装好，重新从基础一课一课往上学——这篇记的是我为什么开始、现在到哪一步、下一步打算怎么走。</p>
+          <div class="post-tags"><span>Kali Linux</span><span>网络安全</span><span>学习记录</span></div>
+          <button class="post-toggle" type="button" aria-expanded="false" aria-controls="note-kali-01-body">阅读全文 <span aria-hidden="true">▾</span></button>
+
+          <div class="post-body" id="note-kali-01-body">
+            <h4>为什么重新捡起技术</h4>
+            <p>我学的是<strong>计算机应用技术</strong>，大专毕业后进了外贸行业，做海外 B2B 客户开发，主要对接欧洲和美国市场。白天跟客户打交道、看英文资料、研究市场，技术这块慢慢就放下了。</p>
+            <p>做业务久了，问题也跟着来了：客户开发能不能用 AI 提效？自己的电脑和数据安不安全？想把这些事搞明白，光会用现成的工具不够，得把底子补回来。所以我决定重新开始学，这次从 <strong>Kali Linux 和网络安全</strong>入门。</p>
+
+            <h4>现在到哪一步</h4>
+            <p>实话说，还在很前面：<strong>Kali 已经装好</strong>，正在一课一课学基础。现阶段练的是 Linux 本身——命令行、文件系统、权限、常用网络命令，先把系统用顺，再去碰安全工具。跳过基础直接玩工具，看着热闹，其实什么都没懂，我不想那样学。</p>
+            <p>另外我<strong>注册了 PortSwigger</strong>，准备接下来学 Burp Suite，从抓包、改包、重放这些 Web 安全的基本功开始。还没开始的就不写成已经会了，学完一课，再往这个站里补一篇。</p>
+            <ul>
+              <li>已完成：Kali Linux 安装，能正常进入系统练习</li>
+              <li>正在学：Linux 命令行、文件与权限、常用网络命令</li>
+              <li>下一步：PortSwigger / Burp Suite 第一课</li>
+            </ul>
+
+            <h4>我给自己定的规矩</h4>
+            <p>第一，<strong>动手练，不只看</strong>。每课都在自己机器上敲一遍，卡住了就查、就记，记下卡在哪、怎么解决的。第二，<strong>只在自己的环境和官方靶场里练</strong>，不碰真实站点。第三，<strong>状态写实话</strong>：没学完的不写已掌握，没有的成果和证书不编。</p>
+            <div class="post-callout">
+              <p>目前的目标方向是<strong>网络运维、IT 支持、网络安全助理</strong>。离能独立做安全项目还远，先把基础打扎实，一步一步来。</p>
+            </div>
+
+            <h4>下一篇写什么</h4>
+            <p>等 Burp Suite 第一课学完，下一篇就写那一课的记录：代理怎么设、包怎么抓、<code>Repeater</code> 怎么重放请求。学到哪，写到哪，这个站就是我的学习账本。</p>
+            <p class="post-sign">— Alex Zeng，2026 年 12 月 24 日</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== 联系 ===== -->
   <section id="contact">
     <div class="wrap">
       <div class="contact-box reveal">
         <div>
-          <div class="sec-head" style="margin-bottom:10px"><span class="no" style="color:var(--lime)">06 / CONTACT</span><h2>联系我</h2></div>
+          <div class="sec-head" style="margin-bottom:10px"><span class="no" style="color:var(--lime)">07 / CONTACT</span><h2>联系我</h2></div>
           <p class="sec-sub">想联系我，通过 GitHub 就行。</p>
         </div>
         <div class="contact-slots">
@@ -578,7 +673,7 @@
 <footer>
   <div class="wrap foot-in">
     <span>© 2026 Alex Zeng · 个人网站</span>
-    <span>项目、简历和学习记录，持续更新</span>
+    <span>项目、简历、学习笔记和学习记录，持续更新</span>
     <a href="#top">回到顶部 ↑</a>
   </div>
 </footer>
@@ -668,6 +763,20 @@
     });
   });
 
+  /* notes: read full article in place */
+  document.querySelectorAll(".post-toggle").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var panel = document.getElementById(btn.getAttribute("aria-controls"));
+      if (!panel) return;
+      var open = panel.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.innerHTML = open ? '收起全文 <span aria-hidden="true">▴</span>' : '阅读全文 <span aria-hidden="true">▾</span>';
+      if (!open) {
+        btn.scrollIntoView({block: "center", behavior: reduceMotion ? "auto" : "smooth"});
+      }
+    });
+  });
+
   /* reveal on scroll */
   var revealEls = document.querySelectorAll(".reveal");
   if (reduceMotion || !("IntersectionObserver" in window)) {
@@ -683,7 +792,7 @@
 
   /* nav active state */
   var navLinks = document.querySelectorAll("nav.links a");
-  var sections = ["about","skills","projects","resume","learning","contact"].map(function(id){
+  var sections = ["about","skills","projects","resume","learning","notes","contact"].map(function(id){
     return document.getElementById(id);
   });
   if ("IntersectionObserver" in window) {
