@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>曾祥钊 · 个人网站样品</title>
+<title>Alex Zeng · 个人网站</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -56,7 +56,7 @@
   .brand{display:flex; align-items:center; gap:11px; text-decoration:none; font-weight:900; letter-spacing:.02em; flex:none; min-height:44px}
   .brand .mark{
     width:38px; height:38px; border-radius:11px; background:var(--ink); color:var(--lime);
-    display:grid; place-items:center; font-family:"Noto Serif SC",serif; font-size:19px; font-weight:900;
+    display:grid; place-items:center; font-family:"JetBrains Mono",monospace; font-size:15px; font-weight:700; letter-spacing:.04em;
   }
   .brand small{display:block; font-size:11px; font-weight:500; color:var(--muted); letter-spacing:.14em}
   nav.links{display:flex; gap:4px; margin-left:auto; overflow-x:auto; scrollbar-width:none}
@@ -176,6 +176,7 @@
   }
   .proj:hover{transform:translateY(-3px); border-color:color-mix(in srgb,var(--accent) 50%, var(--line))}
   .proj.hide{display:none}
+  .proj.featured{grid-column:1 / -1}
   .proj-top{display:flex; align-items:center; justify-content:space-between; gap:12px}
   .proj .idx{font-family:"JetBrains Mono",monospace; font-size:13px; font-weight:700; color:var(--accent)}
   .proj h3{margin:0; font-size:21px; line-height:1.35}
@@ -188,7 +189,35 @@
   .proj .state.done i{background:#22c55e}
   .proj .link-slot{font-size:14px; font-weight:700; color:var(--accent); text-decoration:none; padding:8px 4px; min-height:38px; display:inline-flex; align-items:center}
   .proj .link-slot.disabled{color:var(--muted); pointer-events:none}
-  .sample-note{margin-top:20px; font-size:14px; color:var(--muted); background:var(--surface2); border:1px dashed var(--line); border-radius:12px; padding:14px 18px}
+  /* resume */
+  .resume-grid{display:grid; grid-template-columns:1.28fr .72fr; gap:20px; align-items:start}
+  .resume-card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:30px}
+  .resume-card.side{background:var(--surface2); box-shadow:none}
+  .resume-name{font-family:"Noto Serif SC",serif; font-size:30px; font-weight:900; line-height:1.25; margin:0 0 6px}
+  .resume-role{color:var(--accent); font-weight:700; margin:0 0 26px}
+  .resume-block{padding:20px 0; border-top:1px solid var(--line)}
+  .resume-block:first-of-type{border-top:none; padding-top:0}
+  .resume-block h3,.resume-card.side h3{
+    font-family:"JetBrains Mono",monospace; font-size:12.5px; font-weight:700; letter-spacing:.12em;
+    color:var(--accent); margin:0 0 12px; text-transform:uppercase;
+  }
+  .resume-block h4{margin:0 0 4px; font-size:17px}
+  .resume-block p{margin:0; color:var(--muted); font-size:15px}
+  .resume-block ul{margin:0; padding-left:20px; color:var(--muted); font-size:15px}
+  .resume-block li{margin:7px 0}
+  .resume-block li strong{color:var(--ink)}
+  .direction-list{list-style:none; margin:0 0 24px; padding:0}
+  .direction-list li{font-size:19px; font-weight:900; padding:11px 0; border-bottom:1px dashed var(--line)}
+  .direction-list li:last-child{border-bottom:none}
+  .direction-list .alt{font-size:15px; font-weight:700; color:var(--muted)}
+  .resume-skills{list-style:none; margin:0; padding:0}
+  .resume-skills li{
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    padding:10px 0; border-bottom:1px dashed var(--line); font-size:15px; font-weight:500;
+  }
+  .resume-skills li:last-child{border-bottom:none}
+  .resume-skills span{font-size:12.5px; font-weight:700; color:var(--accent); white-space:nowrap}
+  .resume-note{margin:22px 0 0; color:var(--muted); font-size:14px}
 
   /* learning timeline */
   .timeline{position:relative; margin-left:8px; padding-left:34px}
@@ -228,7 +257,9 @@
   .slot .ic{font-size:20px; flex:none; width:30px; text-align:center}
   .slot b{display:block; font-size:15px; line-height:1.4}
   .slot span{font-size:13.5px; opacity:.66}
-  .slot .wait{margin-left:auto; font-size:12.5px; font-weight:700; padding:5px 11px; border-radius:999px; border:1px dashed color-mix(in srgb,var(--bg) 40%, transparent); opacity:.85; white-space:nowrap}
+  a.slot{text-decoration:none; transition:border-color .15s ease, background .15s ease}
+  a.slot:hover{border-color:color-mix(in srgb,var(--lime) 70%, transparent); background:color-mix(in srgb,var(--bg) 10%, transparent)}
+  .slot .go{margin-left:auto; font-size:13px; font-weight:700; color:var(--lime); white-space:nowrap}
 
   footer{margin-top:70px; border-top:1px solid var(--line); padding:30px 0 calc(34px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)))}
   .foot-in{display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; color:var(--muted); font-size:14px}
@@ -244,6 +275,8 @@
     .hero-grid{grid-template-columns:1fr; gap:36px}
     .about-grid{grid-template-columns:1fr; gap:28px}
     .proj-grid{grid-template-columns:1fr}
+    .resume-grid{grid-template-columns:1fr}
+    .resume-card{padding:24px 22px}
     .contact-box{grid-template-columns:1fr; gap:28px}
     .skill{grid-template-columns:1fr auto; gap:6px 14px}
     .skill p{grid-column:1 / -1}
@@ -251,7 +284,7 @@
     .brand small{display:none}
     .nav-in{flex-wrap:wrap; gap:2px 10px; padding-top:8px; padding-bottom:8px}
     nav.links{order:3; width:100%; margin-left:0; overflow:visible; justify-content:space-between}
-    nav.links a{padding:8px 9px; font-size:14.5px}
+    nav.links a{padding:8px 7px; font-size:14px}
     .term-body{min-height:0; font-size:12.8px}
   }
   @media (prefers-reduced-motion: reduce){
@@ -267,14 +300,15 @@
 <header class="nav">
   <div class="wrap nav-in">
     <a class="brand" href="#top" aria-label="回到首页">
-      <span class="mark">曾</span>
-      <span>曾祥钊<small>PERSONAL SITE</small></span>
+      <span class="mark">AZ</span>
+      <span>Alex Zeng<small>PERSONAL SITE</small></span>
     </a>
     <nav class="links" aria-label="主导航">
       <a href="#about">关于我</a>
       <a href="#skills">技能</a>
       <a href="#projects">项目</a>
-      <a href="#learning">学习记录</a>
+      <a href="#resume">简历</a>
+      <a href="#learning">学习</a>
       <a href="#contact">联系</a>
     </nav>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="切换深色 / 浅色">◐</button>
@@ -287,11 +321,11 @@
     <div class="wrap hero-grid">
       <div>
         <div class="status-line"><span class="dot"></span>正在学新东西 · 边做边记</div>
-        <h1>你好，我是<br><span class="hl">曾祥钊</span></h1>
+        <h1>你好，我是<br><span class="hl">Alex Zeng</span></h1>
         <p class="lead">计算机应用技术出身，现在做<strong>海外 B2B 外贸</strong>。白天跟欧美客户打交道，业余时间在啃 <strong>Kali Linux 与网络安全</strong>、<strong>AI 部署</strong>和 <strong>Python</strong>——想把业务经验和技术本事，慢慢攒到一起。</p>
         <div class="cta-row">
           <a class="btn primary" href="#projects">看我的项目 ↓</a>
-          <a class="btn ghost" href="#learning">学习记录</a>
+          <a class="btn ghost" href="#resume">查看简历</a>
         </div>
         <div class="hero-facts">
           <div><b>计算机应用技术</b><span>大专背景</span></div>
@@ -300,7 +334,7 @@
         </div>
       </div>
       <div class="term" aria-label="终端风格的自我介绍">
-        <div class="term-bar"><i class="t1"></i><i class="t2"></i><i class="t3"></i><span>zengxiangzhao — zsh</span></div>
+        <div class="term-bar"><i class="t1"></i><i class="t2"></i><i class="t3"></i><span>alex-zeng — zsh</span></div>
         <div class="term-body" id="termBody"></div>
       </div>
     </div>
@@ -318,7 +352,7 @@
         <div class="reveal">
           <p>我学的是<strong>计算机应用技术</strong>，毕业后进了外贸行业，做海外 B2B 客户开发，主要对接欧洲和美国市场。跟客户沟通、看英文资料、研究市场，这些是每天的日常。</p>
           <p>做业务久了发现，光会卖东西不够。客户开发能不能用 AI 提效？自己的电脑和数据安不安全？这些问题推着我重新捡起技术：从 <strong>Kali Linux 和网络安全</strong>入门，一课一课动手练；同时学 <strong>AI 部署、本地 AI 和 Python</strong>，想亲手把工具做出来，而不是只会用别人的。</p>
-          <p>这个网站就是练手场之一：先把样子做出来，以后项目、笔记、踩过的坑，都往这里放。</p>
+          <p>这个网站就是练手场之一：项目、简历和学习记录都放这里，学到哪、做到哪，就更新到哪。</p>
         </div>
         <div class="fact-card reveal">
           <dl>
@@ -366,7 +400,7 @@
   <section id="projects">
     <div class="wrap">
       <div class="sec-head reveal"><span class="no">03 / PROJECTS</span><h2>项目展示</h2></div>
-      <p class="sec-sub reveal">以后做出来的东西放这里。下面是样品卡片，先看版式，内容上线前逐个换成真实项目。</p>
+      <p class="sec-sub reveal">正在做和已经上线的东西放这里。做到哪一步就写到哪一步，不夸大。</p>
 
       <div class="filters reveal" role="group" aria-label="按方向筛选项目">
         <button type="button" class="active" data-filter="all">全部</button>
@@ -376,47 +410,95 @@
       </div>
 
       <div class="proj-grid" id="projGrid">
-        <article class="proj reveal" data-cat="ai">
-          <div class="proj-top"><span class="idx">PROJECT 01</span><span class="tag">样品占位</span></div>
-          <h3>AI 外贸客户开发助手</h3>
-          <p>把找客户、查背景、写开发信这套流程，用 AI 串起来提效。这里以后写：解决了什么问题、用了什么方法、效果怎么样。</p>
-          <div class="tags"><span>AI</span><span>外贸</span><span>自动化</span></div>
-          <div class="foot"><span class="state"><i></i>筹备中</span><a class="link-slot disabled" href="#projects">链接待放</a></div>
-        </article>
-
-        <article class="proj reveal" data-cat="ai tool">
-          <div class="proj-top"><span class="idx">PROJECT 02</span><span class="tag">样品占位</span></div>
-          <h3>本地 AI 部署实验</h3>
-          <p>在自己的机器上跑本地模型，记录配置、速度和踩过的坑。以后这里放部署过程和可复用的配置说明。</p>
-          <div class="tags"><span>本地 AI</span><span>部署</span><span>实验记录</span></div>
-          <div class="foot"><span class="state"><i></i>实验中</span><a class="link-slot disabled" href="#projects">链接待放</a></div>
-        </article>
-
-        <article class="proj reveal" data-cat="security">
-          <div class="proj-top"><span class="idx">PROJECT 03</span><span class="tag">样品占位</span></div>
-          <h3>Kali 安全学习笔记</h3>
-          <p>跟着课程一课一课练，把命令、原理和实验结果整理成笔记。以后这里放笔记目录和靶场练习记录。</p>
-          <div class="tags"><span>Kali Linux</span><span>Burp Suite</span><span>笔记</span></div>
-          <div class="foot"><span class="state"><i></i>进行中</span><a class="link-slot disabled" href="#projects">链接待放</a></div>
+        <article class="proj featured reveal" data-cat="ai">
+          <div class="proj-top"><span class="idx">PROJECT 01</span><span class="tag on">正在搭建</span></div>
+          <h3>AI 外贸客户开发系统</h3>
+          <p>把海外 B2B 客户开发拆成一条可执行的流程：先找目标公司，判断业务是否匹配，再整理公开联系方式和跟进节奏；开发内容用 AI 辅助起草、换不同切入角度，人工核查确认后再发送。用 AI 做客户研究、内容起草和跟进整理，减少重复查找，把时间花在判断客户值不值得跟进上。</p>
+          <div class="tags"><span>AI 工具应用</span><span>海外 B2B</span><span>客户研究</span><span>跟进管理</span></div>
+          <div class="foot"><span class="state"><i></i>进行中 · 流程已在实际业务里跑</span></div>
         </article>
 
         <article class="proj reveal" data-cat="tool">
-          <div class="proj-top"><span class="idx">PROJECT 04</span><span class="tag on">就是这一页</span></div>
+          <div class="proj-top"><span class="idx">PROJECT 02</span><span class="tag on">已上线</span></div>
           <h3>个人网站</h3>
-          <p>你正在看的这个站。先做样品定样子，再决定放哪儿上线；以后项目和学习记录都往这里更新。</p>
-          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-          <div class="foot"><span class="state done"><i></i>样品完成</span><a class="link-slot" href="#top">回到顶部 ↑</a></div>
+          <p>你正在看的这个站。用 HTML、CSS、JavaScript 做成单页，免费部署在 GitHub Pages；深浅色切换、项目筛选、学习记录展开都在页面里完成。既是个人主页，也是边做边学前端和 Git 的练手项目。</p>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span></div>
+          <div class="foot"><span class="state done"><i></i>已上线</span><a class="link-slot" href="https://mautercasalenda-wq.github.io" target="_blank" rel="noopener">打开网站 ↗</a></div>
+        </article>
+
+        <article class="proj reveal" data-cat="security">
+          <div class="proj-top"><span class="idx">PROJECT 03</span><span class="tag learn">学习中</span></div>
+          <h3>Kali Linux 网络安全学习</h3>
+          <p>正在从基础往上学：Kali 命令行、Linux 文件与权限、常用网络命令，再配合 PortSwigger / Burp Suite 理解 Web 安全的基本功。现阶段以动手练习和记笔记为主，还没到能独立做安全项目的程度，状态写实话。</p>
+          <div class="tags"><span>Kali Linux</span><span>Linux 基础</span><span>Burp Suite</span></div>
+          <div class="foot"><span class="state"><i></i>进行中 · 学习阶段</span><a class="link-slot" href="#learning">看学习记录 ↓</a></div>
         </article>
       </div>
+    </div>
+  </section>
 
-      <p class="sample-note reveal">占位说明：前三张卡是版式样品，标题和介绍按以后真项目的方向预写的；真项目做好后，换标题、换介绍、把「链接待放」换成真实链接就行，版式不用动。</p>
+  <!-- ===== 简历 ===== -->
+  <section id="resume">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="no">04 / RESUME</span><h2>简历</h2></div>
+      <p class="sec-sub reveal">背景、技能和求职方向，一页看完。</p>
+
+      <div class="resume-grid">
+        <div class="resume-card reveal">
+          <h3 class="resume-name">Alex Zeng</h3>
+          <p class="resume-role">计算机应用技术背景 · 海外 B2B 外贸经验 · 正在往技术方向走</p>
+
+          <div class="resume-block">
+            <h3>教育背景</h3>
+            <h4>计算机应用技术 · 大专</h4>
+            <p>计算机专业出身，有操作系统、网络与计算机基础的底子，毕业后进入外贸行业。</p>
+          </div>
+
+          <div class="resume-block">
+            <h3>工作经历</h3>
+            <h4>海外 B2B 外贸业务</h4>
+            <p>对接欧洲、美国市场，做客户开发、业务匹配判断、英文邮件沟通与跟进；能阅读英文业务资料，研究产品与市场动态，分清确认消息和未核实线索。</p>
+          </div>
+
+          <div class="resume-block">
+            <h3>项目与实践</h3>
+            <ul>
+              <li><strong>AI 外贸客户开发系统</strong> — 用 AI 辅助客户研究、开发内容起草和跟进整理，人工核查确认后再执行。</li>
+              <li><strong>个人网站</strong> — HTML / CSS / JavaScript 单页，部署在 GitHub Pages，持续更新项目与学习记录。</li>
+              <li><strong>Kali Linux 学习</strong> — Linux 基础、命令行与 Burp Suite 入门练习，一课一练、留记录。</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="resume-card side reveal" aria-label="求职方向与技能清单">
+          <h3>求职方向</h3>
+          <ul class="direction-list">
+            <li>网络运维</li>
+            <li>IT 支持</li>
+            <li>网络安全助理</li>
+            <li class="alt">备选：跨境电商外贸业务</li>
+          </ul>
+
+          <h3>技能清单</h3>
+          <ul class="resume-skills">
+            <li>计算机基础与日常排障 <span>熟练</span></li>
+            <li>Linux 入门（Kali） <span>学习中</span></li>
+            <li>Python 入门 <span>学习中</span></li>
+            <li>AI 工具应用 <span>在用</span></li>
+            <li>海外 B2B 客户开发 <span>在用</span></li>
+            <li>英文业务沟通 <span>在用</span></li>
+          </ul>
+
+          <p class="resume-note">做事方式：动手排查、记录过程、做完验收，不跳步。</p>
+        </aside>
+      </div>
     </div>
   </section>
 
   <!-- ===== 学习记录 ===== -->
   <section id="learning">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="no">04 / LEARNING LOG</span><h2>学习记录</h2></div>
+      <div class="sec-head reveal"><span class="no">05 / LEARNING LOG</span><h2>学习记录</h2></div>
       <p class="sec-sub reveal">学到哪、记到哪。点「展开」能看每条的细项，以后按月往下加。</p>
 
       <div class="timeline">
@@ -471,7 +553,7 @@
         <div class="tl-item plan reveal">
           <span class="when">计划中</span>
           <h3>把学习记录持续更新到这个站</h3>
-          <p>网站正式上线后，这里按月更新：这个月学了什么、做了什么项目、下一步攻哪块。空着的月份不硬凑。</p>
+          <p>这里按阶段更新：学了什么、做了什么项目、下一步攻哪块。没学完的不写成已掌握，空着的月份不硬凑。</p>
         </div>
       </div>
     </div>
@@ -482,13 +564,11 @@
     <div class="wrap">
       <div class="contact-box reveal">
         <div>
-          <div class="sec-head" style="margin-bottom:10px"><span class="no" style="color:var(--lime)">05 / CONTACT</span><h2>联系我</h2></div>
-          <p class="sec-sub">样品阶段先留位置，不放真实联系方式。正式上线前，把右边三格换成你愿意公开的邮箱和账号就行。</p>
+          <div class="sec-head" style="margin-bottom:10px"><span class="no" style="color:var(--lime)">06 / CONTACT</span><h2>联系我</h2></div>
+          <p class="sec-sub">想联系我，通过 GitHub 就行。</p>
         </div>
         <div class="contact-slots">
-          <div class="slot"><span class="ic" aria-hidden="true">✉</span><div><b>邮箱</b><span>your-email@example.com</span></div><span class="wait">待替换</span></div>
-          <div class="slot"><span class="ic" aria-hidden="true">⌘</span><div><b>GitHub</b><span>github.com/your-name</span></div><span class="wait">待替换</span></div>
-          <div class="slot"><span class="ic" aria-hidden="true">in</span><div><b>LinkedIn</b><span>linkedin.com/in/your-name</span></div><span class="wait">待替换</span></div>
+          <a class="slot" href="https://github.com/mautercasalenda-wq" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">⌘</span><div><b>GitHub</b><span>github.com/mautercasalenda-wq</span></div><span class="go">打开 ↗</span></a>
         </div>
       </div>
     </div>
@@ -497,8 +577,8 @@
 
 <footer>
   <div class="wrap foot-in">
-    <span>© 2026 曾祥钊 · 个人网站样品</span>
-    <span>样子先定下来，上线方式再议</span>
+    <span>© 2026 Alex Zeng · 个人网站</span>
+    <span>项目、简历和学习记录，持续更新</span>
     <a href="#top">回到顶部 ↑</a>
   </div>
 </footer>
@@ -527,7 +607,7 @@
   /* terminal typing */
   var lines = [
     {t:"$ whoami", c:"p"},
-    {t:"曾祥钊 — 外贸业务 / 计算机背景", c:""},
+    {t:"Alex Zeng — 外贸业务 / 计算机背景", c:""},
     {t:"$ cat focus.txt", c:"p"},
     {t:"Kali Linux · 网络安全 · 本地 AI · Python", c:"y"},
     {t:"$ ./status --now", c:"p"},
@@ -603,7 +683,7 @@
 
   /* nav active state */
   var navLinks = document.querySelectorAll("nav.links a");
-  var sections = ["about","skills","projects","learning","contact"].map(function(id){
+  var sections = ["about","skills","projects","resume","learning","contact"].map(function(id){
     return document.getElementById(id);
   });
   if ("IntersectionObserver" in window) {
